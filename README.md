@@ -3,6 +3,8 @@
 Forecasting South Australian wholesale electricity prices and scheduling a
 grid battery to buy low and sell high, using public AEMO market data.
 
+See [docs/PRD.md](docs/PRD.md) for who this is for, the scope and the tech stack.
+
 ## Goals
 - Forecast SA1 5-minute prices 24 hours ahead and beat a naive baseline
 - Produce a charge/discharge schedule and compare revenue to perfect foresight
