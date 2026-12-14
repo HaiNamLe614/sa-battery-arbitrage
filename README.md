@@ -1,14 +1,16 @@
-# SA Battery Arbitrage
+# SA Tomorrow
 
-Forecasting South Australian wholesale electricity prices and scheduling a
-grid battery to buy low and sell high, using public AEMO market data.
+Forecasting tomorrow's South Australian electricity prices, planning when a
+grid battery should charge and discharge, and showing every day how accurate
+the forecast was. Built on public AEMO market data.
 
 See [docs/PRD.md](docs/PRD.md) for who this is for, the scope and the tech stack.
 
 ## Goals
 - Forecast SA1 5-minute prices 24 hours ahead and beat a naive baseline
-- Produce a charge/discharge schedule and compare revenue to perfect foresight
-- Serve results through an API, containerised and deployed to AWS
+- Produce a battery charge/discharge plan and compare its revenue with a simple rule and perfect foresight
+- Publish a public page that updates itself daily and shows the forecast's real track record
+- Add an AI copilot that explains the plan using the forecast and optimiser as tools
 
 ## Non-goals (for now)
 - Live trading or bidding into the market
@@ -16,13 +18,14 @@ See [docs/PRD.md](docs/PRD.md) for who this is for, the scope and the tech stack
 - Frequency control (FCAS) markets
 
 ## Status
-M2 complete: LightGBM forecast beats the baseline by 34%. Next up is M3, the battery optimiser.
+M2 complete: LightGBM forecast beats the baseline by 34%. Next up is M3, the battery optimiser. The public page ships at M5.
 
 ## Data
 - AEMO aggregated price and demand data for SA1, 5-minute intervals, Nov 2023 to Oct 2025
 - 210,528 intervals, with no missing or duplicated timestamps
 - Timestamps are AEMO market time (UTC+10, no daylight saving) and mark the end of each interval
-- Data isn't stored in the repo. Run `uv run scripts/download_prices.py` to fetch it.
+- Day-ahead weather forecasts from Open-Meteo's Previous Runs API for Adelaide, Snowtown and Hallett, available from Feb 2024
+- Data isn't stored in the repo. Run `uv run scripts/download_prices.py` and `uv run scripts/download_weather.py` to fetch it.
 
 ## M0: Data exploration
 Notebook: `notebooks/01_spike.ipynb`
@@ -85,9 +88,12 @@ Limitations:
 - [x] M0: Setup and data exploration
 - [x] M1: Baseline forecast
 - [x] M2: Forecasting model with weather features
-- [ ] M3: Battery optimiser
+- [ ] M3: Battery optimiser and revenue backtest
 - [ ] M4: Package, tests and CI
-- [ ] M5: Database and data pipeline
-- [ ] M6: FastAPI service
-- [ ] M7: Docker
-- [ ] M8: AWS deployment
+- [ ] M5: Ship v1: daily pipeline and public page
+- [ ] M6: Monitoring, MLflow and monthly retraining
+- [ ] M7: FastAPI and AI copilot with evals
+- [ ] M8: Explainers, polish, optional AWS
+
+## Data sources
+Price and demand data from AEMO (NEMWeb). Weather forecasts from Open-Meteo. This project is not affiliated with AEMO.
