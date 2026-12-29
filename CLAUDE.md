@@ -1,22 +1,32 @@
 # CLAUDE.md
 
 ## Project
-Day-ahead price forecasting, battery scheduling and an LLM analyst copilot for the SA1 electricity market.
-User: a battery operations analyst at a small SA battery owner.
-Read docs/PRD.md for scope, milestones and tech stack, and README.md for results so far.
+SA Tomorrow: a public page that forecasts tomorrow's SA1 electricity prices, plans a battery's charge/discharge schedule, shows yesterday's forecast vs actual prices, and later adds an AI copilot.
+Primary user: a battery operations analyst at a small SA battery owner. Secondary: the public.
+
+Read these before planning anything:
+- docs/PRD.md: scope, milestones, success metrics and tech stack
+- README.md: results so far
+- docs/decisions.md: decisions already made and why
+- docs/plans/<milestone>.md: the agreed plan for the current milestone, if it exists
 
 ## How I want to work
 - I'm learning this stack. Explain what you're about to do and why before making changes.
-- Keep changes small. One milestone step at a time.
+- Keep changes small. One milestone step at a time, following the plan in docs/plans/.
 - Don't write the core logic of a milestone (features, optimiser, copilot tools and prompts) unless I ask. Help me write it, review it and test it.
 - After any change, tell me how to verify it.
+- If a change would contradict docs/PRD.md or docs/decisions.md, stop and tell me instead of doing it.
 - Before ending a session, remind me to add 2 to 3 lines to docs/dev-log.md.
 
-## Commands
+## Commands and layout
 - Run Python with `uv run`, add packages with `uv add`
-- Notebooks live in notebooks/, scripts in scripts/, package code in src/
+- Notebooks in notebooks/, scripts in scripts/, package code in src/, tests in tests/
 - Data lives in data/ and is never committed
-- API keys live in .env, which is never committed
+- Secrets (API keys, database URL) live in .env locally and in GitHub Actions secrets, never in code or commits
+
+## Stack rules
+- Keep everything on free tiers: GitHub Actions for scheduling, Neon or Supabase Postgres, Streamlit Community Cloud
+- Don't add a paid service, a new framework or Docker/AWS without asking me first
 
 ## Rules that must not be broken
 - No leakage: every feature must be known at midnight before the trading day being forecast
@@ -24,7 +34,10 @@ Read docs/PRD.md for scope, milestones and tech stack, and README.md for results
 - Timestamps are AEMO market time (UTC+10, no daylight saving) and mark the END of each 5-minute interval
 - Train: 17 Feb 2024 to 30 Apr 2025. Validation: May to Jul 2025. Test: 1 Aug to 31 Oct 2025
 - The test period is locked. Never tune or make decisions based on it
-- The copilot must only state numbers that come from a tool result
+- Battery: 1 MW, 2 MWh, 90% round-trip efficiency, at most one full cycle per day
+- Backtests plan with the forecast but earn revenue at actual prices
+- Monitoring scores a forecast only after that day's actual prices are published
 - A retrained model only replaces the live one if its validation MAE is lower, and every retrain is logged in MLflow
-- Monitoring compares each forecast with actual prices only after those prices are published, never before
+- The copilot must only state numbers that come from a tool result
+- The public page always shows the real track record, and credits AEMO and Open-Meteo
 - Don't use $ signs in notebook markdown, write AUD/MWh instead

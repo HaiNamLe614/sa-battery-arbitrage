@@ -143,6 +143,6 @@ v1 ships at M5. Every milestone after that improves something people can already
 - **Copilot hallucination:** mitigated by tool-only numbers and the eval suite
 
 ## Open questions
-- Should the optimiser account for forecast uncertainty, or use the point forecast only?
+- Should the optimiser account for forecast uncertainty, or use the point forecast only? **Answered for M3:** point forecast only, uncertainty deferred (decision 5).
 - Is a separate spike-probability model worth building?
 - Should the page show a forecast range (e.g. 10th to 90th percentile), not just one line?
