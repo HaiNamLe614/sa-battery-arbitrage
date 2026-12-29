@@ -9,3 +9,9 @@ wheels/
 # Virtual environments
 .venv
 data/
+
+# Secrets
+.env
+
+# Jupyter autosave copies
+.ipynb_checkpoints/

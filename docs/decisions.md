@@ -12,7 +12,7 @@ Decisions already made, why, and what they cost. Add new ones at the bottom. If 
 **Caveat (recorded honestly):** M0's exploration ran on Aug to Oct 2025 before the split existed. M1's baseline choice and the 1–7 Oct error analysis also used test data. No model settings were tuned on test, but feature ideas were partly informed by it. From M3 on, all design choices use train and validation only.
 
 ## 2. Day-ahead weather forecasts, not actual weather (M2, 2026-11-06)
-**Decision:** Weather features use Open-Meteo's Previous Runs API, `*_previous_day1` (the value predicted 24 h before valid time), for Adelaide (temperature, solar, cloud) and Snowtown and Hallett (100 m wind).
+**Decision:** Weather features use Open-Meteo's Previous Runs API, `*_previous_day1` (the value predicted 24 h before valid time), for Adelaide, Snowtown and Hallett. The model uses all four variables (temperature, 100 m wind, solar, cloud) from all three locations. Adelaide was chosen mainly for demand and rooftop solar, Snowtown and Hallett for wind farms.
 
 **Why:** At midnight you only have forecasts. Training on actual weather would leak information and overstate accuracy.
 
@@ -21,7 +21,7 @@ Decisions already made, why, and what they cost. Add new ones at the bottom. If 
 ## 3. L1 (MAE) objective (M2, 2026-11-06)
 **Decision:** LightGBM is trained with `objective="l1"` and early stopping on validation MAE. MAE is the headline metric, reported overall, for normal intervals and for spikes (above 300 AUD/MWh).
 
-**Why:** SA prices have extreme spikes (up to 14,500 AUD/MWh). Squared error would let a handful of intervals dominate training. L1 matches the evaluation metric and predicts the typical price, which drives most of the revenue.
+**Why:** SA prices have extreme spikes (up to 14,500 AUD/MWh). Squared error would let a handful of intervals dominate training. L1 matches the evaluation metric and predicts the typical price. We assume typical prices drive most of the revenue, which M3 will test.
 
 **Trade-off:** The model predicts a median, so it almost never forecasts spikes. On validation, spikes were about 60% of the remaining error. Spikes may need a separate probability model later.
 

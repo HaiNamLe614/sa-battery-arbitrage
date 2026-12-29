@@ -18,21 +18,24 @@ See [docs/PRD.md](docs/PRD.md) for who this is for, the scope and the tech stack
 - Frequency control (FCAS) markets
 
 ## Status
-M2 complete: LightGBM forecast beats the baseline by 34%. Next up is M3, the battery optimiser. The public page ships at M5.
+M2 complete: LightGBM forecast beats the baseline by 34%. M3, the battery optimiser, is in progress. The public page ships at M5.
 
 ## Data
 - AEMO aggregated price and demand data for SA1, 5-minute intervals, Nov 2023 to Oct 2025
 - 210,528 intervals, with no missing or duplicated timestamps
 - Timestamps are AEMO market time (UTC+10, no daylight saving) and mark the end of each interval
 - Day-ahead weather forecasts from Open-Meteo's Previous Runs API for Adelaide, Snowtown and Hallett, available from Feb 2024
-- Data isn't stored in the repo. Run `uv run scripts/download_prices.py` and `uv run scripts/download_weather.py` to fetch it.
+- Data isn't stored in the repo. To recreate it:
+  1. Run `uv run scripts/download_prices.py` and `uv run scripts/download_weather.py`
+  2. Run `notebooks/03_weather.ipynb`, which creates the `data/processed/weather.csv` file that notebook 04 needs
+- Files, columns and units are described in [docs/data.md](docs/data.md)
 
 ## M0: Data exploration
 Notebook: `notebooks/01_spike.ipynb`
 
 All prices in AUD/MWh.
 
-- Prices are negative about a third of the time, mostly around -10 to -20, because wind and solar bid below zero.
+- Prices were negative about a third of the time in Aug to Oct 2025, mostly around -10 to -20, because wind and solar bid below zero.
 - Spikes are rare but extreme. The 99th percentile is 300 but the max in the sample was 14,500.
 - There's a clear daily pattern. Prices are lowest around 13:00 (median -14) and highest around 18:00 (median 135), so a battery has a reliable charge/discharge window.
 
@@ -60,7 +63,7 @@ What I learned:
 - Same time yesterday is better on spikes than the median, which suggests spikes come in runs.
 
 ## M2: Forecasting model
-Notebooks: `notebooks/03_weather.ipynb`, `notebooks/04_model.ipynb`
+Notebooks: `notebooks/03_weather.ipynb`, `notebooks/04.model.ipynb`
 
 **Weather data:** I used day-ahead forecasts ("previous day 1"), not actual weather, since that's what would really be known at midnight. Evening prices drop steadily as the wind forecast rises: median 189 on the calmest 25% of evenings vs 81 on the windiest 25%.
 

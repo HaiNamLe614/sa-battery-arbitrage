@@ -8,10 +8,13 @@ Read these before planning anything:
 - docs/PRD.md: scope, milestones, success metrics and tech stack
 - README.md: results so far
 - docs/decisions.md: decisions already made and why
-- docs/plans/<milestone>.md: the agreed plan for the current milestone, if it exists
+- docs/plans/<milestone>.md: the agreed plan for the current milestone, if it exists, and which step I'm on
+- docs/data.md: data files, columns, units and traps
+- docs/dev-log.md: what happened in recent sessions
 
 ## How I want to work
 - I'm learning this stack. Explain what you're about to do and why before making changes.
+- Explain new ideas in plain English with a small worked example first, then the details.
 - Keep changes small. One milestone step at a time, following the plan in docs/plans/.
 - Don't write the core logic of a milestone (features, optimiser, copilot tools and prompts) unless I ask. Help me write it, review it and test it.
 - After any change, tell me how to verify it.

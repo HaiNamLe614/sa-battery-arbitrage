@@ -1,10 +1,11 @@
 [project]
 name = "sa-battery-arbitrage"
 version = "0.1.0"
-description = "Add your description here"
+description = "Forecasts tomorrow's SA1 electricity prices and plans a battery's charge and discharge schedule"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "cvxpy>=1.10.0",
     "holidays>=0.108",
     "lightgbm>=4.7.0",
     "matplotlib>=3.11.2",

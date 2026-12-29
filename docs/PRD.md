@@ -4,7 +4,7 @@
 A public web page, updated every day without manual work, that forecasts tomorrow's South Australian electricity prices, shows how a grid battery should charge and discharge, and holds itself accountable by showing yesterday's forecast next to what actually happened. Later, an AI copilot answers questions about the plan in plain English.
 
 ## Problem
-South Australian wholesale prices are negative about a third of the time and can spike above 10,000 AUD/MWh. A battery earns money by charging when prices are low and discharging when they're high, but it has to plan before it knows the prices.
+South Australian wholesale prices are often negative (34% of intervals in Aug to Oct 2025, 19% in May to Jul 2025) and can spike above 10,000 AUD/MWh. A battery earns money by charging when prices are low and discharging when they're high, but it has to plan before it knows the prices.
 
 Public grid dashboards show what is happening now. Very few show what is likely to happen tomorrow, and almost none show how accurate their own forecasts have been.
 
@@ -44,7 +44,7 @@ Design principles: public URL, no login, updates itself, readable by a non-exper
 | Area | Metric | Target | Status |
 |---|---|---|---|
 | Forecast | MAE on the locked test period vs the 7-day median baseline | At least 15% better | Done: 34% better (38.8 vs 58.4) |
-| Schedule | Test-period revenue vs a simple rule (charge 10:00 to 14:00, discharge 17:00 to 21:00) | Beat the rule, report % of perfect-foresight revenue | Not started |
+| Schedule | Test-period revenue vs a simple rule (charge 10:00 to 14:00, discharge 17:00 to 21:00) | Beat the rule, report % of perfect-foresight revenue | In progress (M3) |
 | Shipped | Public page updates itself with no manual steps | 7 days in a row | Not started |
 | Live accuracy | 30-day rolling MAE on the public page | Within 25% of the test MAE | Not started |
 | Monitoring | Alert fires on drift, a failed run or missing data | Tested by simulating each | Not started |
@@ -57,7 +57,7 @@ Design principles: public URL, no login, updates itself, readable by a non-exper
 | M0 | Data exploration | Done |
 | M1 | Baseline forecasts and the number to beat | Done |
 | M2 | LightGBM forecast with day-ahead weather | Done |
-| M3 | Battery optimiser and revenue backtest | Next |
+| M3 | Battery optimiser and revenue backtest | In progress |
 | M4 | Python package, tests and CI | |
 | **M5** | **Ship v1:** daily pipeline on a schedule, Postgres, public page with Tomorrow, Battery plan, Yesterday and Track record | |
 | M6 | Monitoring alerts, MLflow, monthly retraining with promotion check | |
@@ -135,7 +135,7 @@ v1 ships at M5. Every milestone after that improves something people can already
 | Optional later | Docker, AWS | Only if needed, and never blocks shipping |
 
 ## Risks
-- **Spikes:** the forecast rarely predicts them, and they drive a lot of battery revenue
+- **Spikes:** the forecast rarely predicts them, and they may drive a lot of battery revenue (assumption, M3 will test it)
 - **Seasonality:** not yet tested on a summer with heatwaves, and v1 will go live in summer
 - **Public accuracy:** a bad week is visible to everyone. Mitigated by showing the baseline next to the model, and by monitoring
 - **Data sources:** depends on AEMO and Open-Meteo staying available and keeping their formats
